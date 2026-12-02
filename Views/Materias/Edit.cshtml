@@ -1,0 +1,27 @@
+﻿@model ColegioCrud.ViewModels.MateriaViewModel
+
+@{
+    ViewData["Title"] = "Editar Materia";
+}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+<link href="~/css/Formularios.css" rel="stylesheet" />
+
+<div class="container mt-5">
+    <h2 class="mb-4">Editar Materia</h2>
+
+    <form asp-action="Edit" asp-controller="Materias">
+        <input asp-for="ID" type="hidden" /> 
+        <div class="form-group mb-3">
+            <label asp-for="Nombre"></label>
+            <input asp-for="Nombre" class="form-control" />
+            <span asp-validation-for="Nombre" class="text-danger"></span>
+        </div>
+        <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

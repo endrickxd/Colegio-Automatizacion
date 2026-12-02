@@ -1,0 +1,49 @@
+﻿@model ColegioCrud.Models.Materia
+
+@{
+    ViewData["Title"] = "Eliminar Materia";
+}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<div class="container mt-4">
+    <h3 class="mb-4">¿Estás seguro que deseas eliminar esta materia?</h3>
+    <div class="card">
+        <div class="card-header">
+            <strong>Materia: </strong>@Model.Nombre
+        </div>
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3">Nombre:</dt>
+                <dd class="col-sm-9">@Model.Nombre</dd>
+            </dl>
+            <form asp-action="Delete" method="post" id="deleteForm">
+                <input type="hidden" asp-for="ID" />
+                <button type="button" id="deleteButton" class="btn btn-danger">
+                    Eliminar
+                </button>
+                <a href="@Url.Action("Index")" class="btn btn-secondary ms-2">Volver a la lista</a>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById("deleteButton").addEventListener("click", function (event) {
+        event.preventDefault();
+
+        Swal.fire({
+            title: '¿Estás seguro?',
+            text: "Esta acción no se puede deshacer",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonText: 'Sí, eliminar',
+            cancelButtonText: 'Cancelar',
+            reverseButtons: true
+        }).then((result) => {
+            if (result.isConfirmed) {
+                document.getElementById("deleteForm").submit();
+            }
+        });
+    });
+</script>

@@ -1,0 +1,94 @@
+﻿@model ColegioCrud.Models.Profesor
+
+@{
+    ViewData["Title"] = "Detalles del Profesor";
+}
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+
+<div class="container mt-5">
+    <div class="text-center">
+        <h1 class="text-primary fw-bold mb-4" style="text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);">
+            <i class="fas fa-chalkboard-teacher me-2"></i>@Model.Nombre @Model.Apellido
+        </h1>
+    </div>
+
+    <div class="card mx-auto shadow-lg border-0 rounded-4" style="max-width: 700px; background: linear-gradient(135deg, #ffffff, #f9f9f9);">
+        <div class="card-body p-5">
+            <div class="text-center mb-4">
+                <img src="~/css/img/Elon.jpg" class="rounded-circle shadow-sm" alt="Foto del Profesor" style="width: 150px; height: 150px; object-fit: cover;">
+            </div>
+            <h4 class="card-title text-center text-secondary fw-bold mb-4">
+                Detalles del Profesor
+            </h4>
+            <dl class="row">
+                <dt class="col-sm-5">
+                    <i class="fas fa-user-circle text-primary me-2"></i>Nombre
+                </dt>
+                <dd class="col-sm-7 text-muted fw-semibold">@Model.Nombre</dd>
+
+                <dt class="col-sm-5">
+                    <i class="fas fa-user-tag text-success me-2"></i>Apellido
+                </dt>
+                <dd class="col-sm-7 text-muted fw-semibold">@Model.Apellido</dd>
+
+                <dt class="col-sm-5">
+                    <i class="fas fa-birthday-cake text-warning me-2"></i>Fecha de Nacimiento
+                </dt>
+                <dd class="col-sm-7 text-muted fw-semibold">@Model.FechaNacimiento.ToString("dd/MM/yyyy")</dd>
+
+                <dt class="col-sm-5">
+                    <i class="fas fa-phone-alt text-danger me-2"></i>Número de Teléfono
+                </dt>
+                <dd class="col-sm-7 text-muted fw-semibold">@Model.NumeroTelefono</dd>
+            </dl>
+        </div>
+    </div>
+
+    <div class="text-center mt-5">
+        <a asp-action="Index" class="btn btn-lg btn-outline-primary rounded-pill shadow-sm">
+            <i class="fas fa-arrow-left me-2"></i><span class="fw-bold">Volver a la lista</span>
+        </a>
+    </div>
+</div>
+
+<style>
+    body {
+        background: linear-gradient(to right, #e3f2fd, #ffffff);
+        font-family: 'Roboto', sans-serif;
+    }
+
+    .card {
+        animation: fadeIn 0.8s ease-in-out;
+    }
+
+    .btn-outline-primary {
+        border: 2px solid #007bff;
+        color: #007bff;
+        font-size: 1.1rem;
+        padding: 0.7rem 2rem;
+        transition: all 0.3s ease;
+    }
+
+    .btn-outline-primary:hover {
+        background-color: #007bff;
+        color: white;
+        box-shadow: 0 6px 20px rgba(0, 123, 255, 0.3);
+    }
+
+    dl.row dt {
+        font-size: 1.2rem;
+        color: #495057;
+    }
+
+    dl.row dd {
+        font-size: 1.3rem;
+        color: #343a40;
+    }
+
+    .shadow-lg {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+  
+</style>

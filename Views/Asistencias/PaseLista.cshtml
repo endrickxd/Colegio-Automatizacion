@@ -1,0 +1,49 @@
+﻿@model List<ColegioCrud.ViewModels.AsistenciaViewModel>
+
+@{
+    ViewData["Title"] = "Pase de Lista";
+}
+
+<h2>Pase de Lista</h2>
+
+<form asp-action="PaseLista" method="post">
+    <div class="form-group">
+        <label for="fecha">Fecha</label>
+        <input type="date" id="fecha" name="fecha" class="form-control" required />
+    </div>
+    <table class="table">
+        <thead>
+            <tr>
+    
+                <th>Nombre</th>
+                <th>Apellido</th>
+                <th>Presente</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (int i = 0; i < Model.Count; i++)
+            {
+                <tr>
+                   
+                    <td>
+                        @Html.DisplayFor(model => model[i].Nombre)
+                        @Html.HiddenFor(model => model[i].Nombre)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(model => model[i].Apellido)
+                        @Html.HiddenFor(model => model[i].Apellido)
+                    </td>
+                    <td>
+                        <input type="checkbox" asp-for="@Model[i].Presente" />
+                        @Html.HiddenFor(model => model[i].Fecha)
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <input type="submit" value="Guardar Pase de Lista" class="btn btn-primary" />
+</form>
+
+<div>
+    <a asp-action="Index">Volver a la lista</a>
+</div>

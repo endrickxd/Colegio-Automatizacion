@@ -1,0 +1,102 @@
+﻿@model IEnumerable<ColegioCrud.Models.Asistencia>
+
+@{
+    ViewData["Title"] = "Historial de Asistencias";
+}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+<link href="~/css/asistencia.css" rel="stylesheet" />
+
+<h2 class="text-center mb-4 text-primary">@ViewData["Title"]</h2>
+
+<div class="table-responsive shadow-lg rounded">
+    <table class="table table-striped table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Fecha</th>
+                <th>Estudiante</th>
+                <th>Asistencia</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var asistencia in Model)
+            {
+                <tr>
+                    <td>@asistencia.Fecha.ToShortDateString()</td>
+                    <td>@asistencia.Estudiante.Nombre @asistencia.Estudiante.Apellido</td>
+                    <td class="text-center">
+                        <span class="badge @((asistencia.Presente ? "bg-success" : "bg-danger"))">
+                            @(asistencia.Presente ? "Presente" : "Ausente")
+                        </span>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<div class="text-center mt-4">
+    <a href="@Url.Action("Index")" class="btn btn-primary btn-lg shadow-sm">
+        <i class="fas fa-calendar-plus"></i> Registrar Nueva Asistencia
+    </a>
+</div>
+
+<style>
+    .table {
+        border-radius: 10px;
+        overflow: hidden;
+        margin-top: 20px;
+    }
+
+        .table th, .table td {
+            text-align: center;
+            vertical-align: middle;
+            padding: 15px 20px;
+        }
+
+    .table-striped tbody tr:nth-of-type(odd) {
+        background-color: #f9f9f9;
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: #e9ecef;
+        cursor: pointer;
+    }
+
+    .table-dark {
+        background-color: #343a40;
+    }
+
+    .btn {
+        transition: all 0.3s ease;
+    }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+    .btn-lg {
+        font-size: 1.25rem;
+        padding: 12px 30px;
+    }
+
+    .btn-primary {
+        background-color: #007bff;
+        border-color: #007bff;
+    }
+
+    .bi {
+        font-size: 1.2rem;
+        margin-right: 10px;
+    }
+
+    .shadow-sm {
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .badge {
+        font-size: 1rem;
+        padding: 8px 16px;
+        border-radius: 50px;
+    }
+</style>

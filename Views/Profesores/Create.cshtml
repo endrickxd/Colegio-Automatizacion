@@ -1,0 +1,75 @@
+﻿@model ColegioCrud.ViewModels.ProfesorViewModel
+
+@{
+    ViewData["Title"] = "Crear Profesor";
+}
+
+<h2 class="text-center my-4">👨‍🏫 Crear Profesor</h2>
+<div class="container">
+    <div class="card shadow p-4">
+        <h4 class="card-title text-center mb-4">Datos del Profesor</h4>
+        <hr />
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <form asp-action="Create" class="needs-validation" novalidate>
+                    <div class="mb-3">
+                        <label asp-for="Nombre" class="form-label"><i class="bi bi-person"></i> Nombre</label>
+                        <input asp-for="Nombre" class="form-control" placeholder="Ingrese el nombre" />
+                        <span asp-validation-for="Nombre" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Apellido" class="form-label"><i class="bi bi-person-fill"></i> Apellido</label>
+                        <input asp-for="Apellido" class="form-control" placeholder="Ingrese el apellido" />
+                        <span asp-validation-for="Apellido" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="FechaNacimiento" class="form-label"><i class="bi bi-calendar-event"></i> Fecha de Nacimiento</label>
+                        <input asp-for="FechaNacimiento" type="date" class="form-control" />
+                        <span asp-validation-for="FechaNacimiento" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="NumeroTelefono" class="form-label"><i class="bi bi-telephone"></i> Número de Teléfono</label>
+                        <input asp-for="NumeroTelefono" type="tel" class="form-control" placeholder="Ingrese el número de teléfono" />
+                        <span asp-validation-for="NumeroTelefono" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="MateriaIDs" class="form-label"><i class="bi bi-book"></i> Materias</label>
+                        <select asp-for="MateriaIDs" class="form-select" asp-items="Model.Materias" multiple="multiple">
+                        </select>
+                        <span asp-validation-for="MateriaIDs" class="text-danger"></span>
+                    </div>
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary btn-lg"><i class="bi bi-check-circle"></i> Crear</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        @if (!ViewData.ModelState.IsValid)
+        {
+            <div class="alert alert-danger mt-4">
+                <ul>
+                    @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                    {
+                        <li>@error.ErrorMessage</li>
+                    }
+                </ul>
+            </div>
+        }
+    </div>
+</div>
+
+
+
+
+
+
+
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

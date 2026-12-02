@@ -1,0 +1,44 @@
+﻿@model ColegioCrud.ViewModels.CalificacionViewModel
+
+@{
+    ViewData["Title"] = "Crear Nueva Calificación";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white text-center">
+            <h3>@ViewData["Title"]</h3>
+        </div>
+        <div class="card-body">
+            @using (Html.BeginForm())
+            {
+                @Html.AntiForgeryToken()
+
+                <div class="mb-3">
+                    <label for="EstudianteID" class="form-label fw-bold">Estudiante</label>
+                    @Html.DropDownListFor(m => m.EstudianteID, Model.Estudiantes, "Seleccione un Estudiante", new { @class = "form-select" })
+                    @Html.ValidationMessageFor(m => m.EstudianteID, "", new { @class = "text-danger small" })
+                </div>
+
+                <div class="mb-3">
+                    <label for="MateriaID" class="form-label fw-bold">Materia</label>
+                    @Html.DropDownListFor(m => m.MateriaID, Model.Materias, "Seleccione una Materia", new { @class = "form-select" })
+                    @Html.ValidationMessageFor(m => m.MateriaID, "", new { @class = "text-danger small" })
+                </div>
+
+                <div class="mb-3">
+                    <label for="Puntuacion" class="form-label fw-bold">Puntuación</label>
+                    @Html.EditorFor(m => m.Puntuacion, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(m => m.Puntuacion, "", new { @class = "text-danger small" })
+                </div>
+
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+            }
+        </div>
+        <div class="card-footer text-center">
+            <a href="@Url.Action("Index")" class="btn btn-secondary">Volver</a>
+        </div>
+    </div>
+</div>

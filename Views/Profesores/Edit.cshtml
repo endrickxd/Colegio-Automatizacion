@@ -1,0 +1,106 @@
+﻿@model ColegioCrud.ViewModels.ProfesorViewModel
+
+@{
+    ViewData["Title"] = "Editar Profesor";
+}
+
+<h2 class="text-center text-primary mb-4 fw-bold">Editar Profesor</h2>
+<div class="card shadow-lg border-0 rounded-lg">
+    <div class="card-body">
+        <form asp-action="Edit" class="needs-validation" novalidate>
+            <input type="hidden" asp-for="ID" />
+
+            <div class="mb-3">
+                <label asp-for="Nombre" class="form-label text-secondary fw-bold"></label>
+                <input asp-for="Nombre" class="form-control shadow-sm" />
+                <span asp-validation-for="Nombre" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Apellido" class="form-label text-secondary fw-bold"></label>
+                <input asp-for="Apellido" class="form-control shadow-sm" />
+                <span asp-validation-for="Apellido" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="FechaNacimiento" class="form-label text-secondary fw-bold"></label>
+                <input asp-for="FechaNacimiento" class="form-control shadow-sm" type="date" />
+                <span asp-validation-for="FechaNacimiento" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="NumeroTelefono" class="form-label text-secondary fw-bold"></label>
+                <input asp-for="NumeroTelefono" class="form-control shadow-sm" type="tel" />
+                <span asp-validation-for="NumeroTelefono" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="MateriaIDs" class="form-label text-secondary fw-bold">Materias</label>
+                <select asp-for="MateriaIDs" class="form-control shadow-sm" asp-items="Model.Materias" multiple="multiple"></select>
+                <span asp-validation-for="MateriaIDs" class="text-danger"></span>
+            </div>
+
+            <div class="text-center">
+                <button type="submit" class="btn btn-primary btn-lg rounded-pill shadow-sm">
+                    <i class="fas fa-save me-2"></i>Guardar
+                </button>
+                <a asp-action="Index" class="btn btn-outline-secondary btn-lg rounded-pill ms-2 shadow-sm">
+                    <i class="fas fa-arrow-left me-2"></i>Volver
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
+
+<style>
+    body {
+        background-color: #f8f9fa;
+    }
+
+    .form-control {
+        padding: 0.75rem;
+        font-size: 1rem;
+        border-radius: 0.5rem;
+    }
+
+    .form-label {
+        font-size: 1rem;
+    }
+
+    .btn-primary {
+        background-color: #007bff;
+        border: none;
+        transition: all 0.3s ease;
+    }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 123, 255, 0.4);
+        }
+
+    .btn-outline-secondary {
+        border-color: #6c757d;
+        color: #6c757d;
+        transition: all 0.3s ease;
+    }
+
+        .btn-outline-secondary:hover {
+            background-color: #e9ecef;
+            color: #212529;
+            transform: scale(1.05);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+        }
+
+    .card {
+        background-color: #ffffff;
+        border-radius: 15px;
+        padding: 2rem;
+    }
+</style>

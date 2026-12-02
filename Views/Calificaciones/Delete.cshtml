@@ -1,0 +1,62 @@
+﻿@model ColegioCrud.ViewModels.CalificacionViewModel
+
+@{
+    ViewData["Title"] = "Eliminar Calificación";
+}
+
+<h2 class="text-center my-4">🗑️ @ViewData["Title"]</h2>
+
+<div class="container">
+    <div class="card shadow p-4">
+        <h4 class="card-title text-center text-danger mb-4">¿Estás seguro de que deseas eliminar esta calificación?</h4>
+        <hr />
+        <div class="mb-3">
+            <label class="form-label"><i class="bi bi-person"></i> Estudiante</label>
+            <p class="form-control">@Model.EstudianteID</p>
+        </div>
+        <div class="mb-3">
+            <label class="form-label"><i class="bi bi-book"></i> Materia</label>
+            <p class="form-control">@Model.MateriaID</p>
+        </div>
+        <div class="mb-3">
+            <label class="form-label"><i class="bi bi-star"></i> Puntuación</label>
+            <p class="form-control">@Model.Puntuacion</p>
+        </div>
+
+        <div class="d-flex justify-content-between">
+            <form asp-action="Delete" method="post">
+                <input type="hidden" name="id" value="@Model.ID" />
+                <button id="deleteButton" class="btn btn-danger btn-lg">
+                    <i class="bi bi-trash"></i> Eliminar
+                </button>
+            </form>
+            <a href="@Url.Action("Index")" class="btn btn-secondary btn-lg">
+                <i class="bi bi-arrow-left"></i> Volver
+            </a>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        document.getElementById("deleteButton").addEventListener("click", function (event) {
+            event.preventDefault();
+            Swal.fire({
+                title: "¿Eliminar calificación?",
+                text: "Esta acción no se puede deshacer.",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#d33",
+                cancelButtonColor: "#6c757d",
+                confirmButtonText: "Sí, eliminar",
+                cancelButtonText: "Cancelar"
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    document.forms[0].submit();
+                }
+            });
+        });
+    </script>
+}

@@ -1,0 +1,47 @@
+﻿@model ColegioCrud.ViewModels.CalificacionViewModel
+
+@{
+    ViewData["Title"] = "Editar Calificación";
+}
+
+<h2 class="text-center my-4">✏️ @ViewData["Title"]</h2>
+
+<div class="container">
+    <div class="card shadow p-4">
+        <h4 class="card-title text-center mb-4">Actualizar Calificación</h4>
+        <hr />
+        @using (Html.BeginForm())
+
+        {
+            @Html.AntiForgeryToken()
+            <div class="row mb-3">
+                <div class="col-md-12">
+                    <label for="EstudianteID" class="form-label"><i class="bi bi-person"></i> Estudiante</label>
+                    @Html.DropDownListFor(m => m.EstudianteID, Model.Estudiantes, "Seleccione un Estudiante", new { @class = "form-select" })
+                    @Html.ValidationMessageFor(m => m.EstudianteID, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-12">
+                    <label for="MateriaID" class="form-label"><i class="bi bi-book"></i> Materia</label>
+                    @Html.DropDownListFor(m => m.MateriaID, Model.Materias, "Seleccione una Materia", new { @class = "form-select" })
+                    @Html.ValidationMessageFor(m => m.MateriaID, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-12">
+                    <label for="Puntuacion" class="form-label"><i class="bi bi-star"></i> Puntuación</label>
+                    @Html.EditorFor(m => m.Puntuacion, new { htmlAttributes = new { @class = "form-control", placeholder = "Ingrese la puntuación" } })
+                    @Html.ValidationMessageFor(m => m.Puntuacion, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-between">
+                <button type="submit" class="btn btn-success"><i class="bi bi-save"></i> Guardar</button>
+                <a href="@Url.Action("Index")" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Volver</a>
+            </div>
+        }
+    </div>
+</div>

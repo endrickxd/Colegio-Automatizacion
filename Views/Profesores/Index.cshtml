@@ -1,0 +1,103 @@
+﻿@model IEnumerable<ColegioCrud.Models.Profesor>
+
+@{
+    ViewData["Title"] = "Lista de Profesores";
+}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+<link href="~/css/Profesor.css" rel="stylesheet" />
+
+<style>
+    .profesor-card {
+        background-color: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        overflow: hidden;
+    }
+
+        .profesor-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+    .card-header {
+        background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+        color: #fff;
+        padding: 1rem;
+        text-align: center;
+    }
+
+        .card-header h5 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+    .card-body {
+        padding: 1.5rem;
+        text-align: center;
+    }
+
+    .profesor-info {
+        font-size: 1rem;
+        color: #555;
+    }
+
+    .card-actions a {
+        margin: 0 5px;
+    }
+
+    .add-profesor {
+        background-color: #28a745;
+        color: white;
+        font-weight: bold;
+        padding: 0.75rem 1.5rem;
+        text-transform: uppercase;
+        border-radius: 8px;
+    }
+
+        .add-profesor:hover {
+            background-color: #218838;
+        }
+</style>
+
+<div class="container mt-5">
+    <div class="text-center mb-4">
+        <h1 class="mb-3">Lista de Profesores</h1>
+        <a asp-action="Create" class="add-profesor">
+            <i class="fas fa-user-plus me-2"></i>Agregar Nuevo Profesor
+        </a>
+    </div>
+
+    <div class="row g-4">
+        @foreach (var profesor in Model)
+
+        {
+            <div class="col-md-4">
+                <div class="card profesor-card">
+                    <div class="card-header">
+                        <h5>@profesor.Nombre @profesor.Apellido</h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="profesor-info">
+                            <i class="fas fa-calendar-alt me-2"></i>Fecha de Nacimiento: @profesor.FechaNacimiento.ToShortDateString()
+                        </p>
+                        <p class="profesor-info">
+                            <i class="fas fa-phone-alt me-2"></i>Teléfono: @profesor.NumeroTelefono
+                        </p>
+                        <div class="card-actions">
+                            <a asp-action="Edit" asp-route-id="@profesor.ID" class="btn btn-warning">
+                                <i class="fas fa-edit"></i> Editar
+                            </a>
+                            <a asp-action="Details" asp-route-id="@profesor.ID" class="btn btn-info">
+                                <i class="fas fa-eye"></i> Detalles
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@profesor.ID" class="btn btn-danger" onclick="return confirm('¿Estás seguro de que deseas eliminar este profesor?');">
+                                <i class="fas fa-trash-alt"></i> Eliminar
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

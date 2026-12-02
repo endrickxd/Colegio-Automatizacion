@@ -1,0 +1,169 @@
+﻿@model IEnumerable<ColegioCrud.Models.Estudiante>
+
+@{
+    ViewData["Title"] = "Lista de Estudiantes";
+}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+<link href="~/css/Estudiantecss.css" rel="stylesheet" />
+
+<h2 class="text-center mb-4">Lista de Estudiantes</h2>
+
+<div class="container mb-4">
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card bg-light shadow-sm">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Estudiantes Registrados</h5>
+                    <p class="card-text display-6">@Model.Count()</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-light shadow-sm">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Nivel Más Representado</h5>
+                    <p class="card-text">Secundaria</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-light shadow-sm">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Próximo Evento</h5>
+                    <p class="card-text">Semana Cultural: 10 de Diciembre</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<p class="text-center mb-4">
+    <a href="@Url.Action("Create")" class="btn btn-primary btn-lg rounded-pill shadow-sm">
+        <i class="fas fa-user-plus me-2"></i> Agregar Nuevo Estudiante
+    </a>
+</p>
+
+<table class="table table-striped table-hover shadow-lg">
+    <thead class="table-dark">
+        <tr>
+            <th>Nombre</th>
+            <th>Apellido</th>
+            <th class="text-center">Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var estudiante in Model)
+
+        {
+            <tr class="align-middle">
+                <td>@estudiante.Nombre</td>
+                <td>@estudiante.Apellido</td>
+                <td class="text-center">
+                    <a href="@Url.Action("Edit", new { id = estudiante.ID })" class="btn btn-warning btn-sm rounded-pill shadow-sm">
+                        <i class="fas fa-edit me-2"></i> Editar
+                    </a>
+                    <a href="@Url.Action("Delete", new { id = estudiante.ID })" class="btn btn-danger btn-sm rounded-pill shadow-sm" onclick="return confirm('¿Estás seguro de que deseas eliminar a este estudiante?');">
+                        <i class="fas fa-trash me-2"></i> Eliminar
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<div class="container mt-5">
+    <h3 class="text-center mb-3">Mensajes Importantes</h3>
+    <div class="alert alert-info shadow-sm text-center">
+        <i class="fas fa-info-circle me-2"></i>
+        Recuerda que el periodo de inscripciones para el próximo semestre inicia el 15 de enero.
+    </div>
+</div>
+
+<style>
+    body {
+        background: linear-gradient(to right, #f7f9fb, #eef2f3);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .table {
+        width: 100%;
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+        .table th, .table td {
+            text-align: center;
+            vertical-align: middle;
+            padding: 12px 16px;
+        }
+
+    .table-striped tbody tr:nth-of-type(odd) {
+        background-color: #f9f9f9;
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: #f1f1f1;
+        cursor: pointer;
+    }
+
+    .table-dark {
+        background-color: #343a40;
+    }
+
+    .btn {
+        transition: all 0.3s ease;
+    }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+    .btn-sm {
+        font-size: 1rem;
+        padding: 6px 12px;
+    }
+
+    .btn-warning {
+        background-color: #f39c12;
+        border-color: #f39c12;
+    }
+
+    .btn-danger {
+        background-color: #e74c3c;
+        border-color: #e74c3c;
+    }
+
+    .btn-primary {
+        background-color: #007bff;
+        border-color: #007bff;
+    }
+
+    .rounded-pill {
+        border-radius: 50px;
+    }
+
+    .shadow-sm {
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .shadow-lg {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .card {
+        border: none;
+        border-radius: 15px;
+        transition: transform 0.3s ease;
+    }
+
+        .card:hover {
+            transform: scale(1.03);
+        }
+
+    .alert {
+        border-radius: 10px;
+        font-size: 1.1rem;
+    }
+</style>

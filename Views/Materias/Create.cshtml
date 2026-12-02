@@ -1,0 +1,50 @@
+﻿@model ColegioCrud.ViewModels.MateriaViewModel
+
+@{
+    ViewData["Title"] = "Crear Materia";
+}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<h1 class="text-center mb-4">@ViewData["Title"]</h1>
+
+<h4 class="text-center mb-3">Registrar una nueva Materia</h4>
+<hr />
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <form asp-action="Create">
+            <div class="form-group mb-4">
+                <label asp-for="Nombre" class="form-label">Nombre de la Materia</label>
+                <input asp-for="Nombre" class="form-control shadow-sm" placeholder="Ingrese el nombre de la materia" />
+                <span asp-validation-for="Nombre" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-4">
+                <label for="ProfesorIds" class="form-label">Profesores</label>
+                <select asp-for="ProfesorIds" class="form-control shadow-sm" multiple>
+                    @foreach (var profesor in Model.ProfesoresDisponibles)
+
+                    {
+                        <option value="@profesor.ID">@profesor.Nombre @profesor.Apellido</option>
+                    }
+                </select>
+            </div>
+
+            <div class="form-group">
+                <button type="submit" class="btn btn-primary w-100 rounded-pill">
+                    <i class="fas fa-plus-circle"></i> Crear Materia
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="text-center mt-3">
+    <a asp-action="Index" class="btn btn-link">Volver a la lista</a>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

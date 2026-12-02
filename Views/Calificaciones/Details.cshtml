@@ -1,0 +1,36 @@
+﻿@model ColegioCrud.ViewModels.CalificacionViewModel
+
+@{
+    ViewData["Title"] = "Detalles de Calificación";
+}
+
+<h2>Detalles de Calificación</h2>
+
+<div>
+    <h4>Calificación</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            Estudiante ID
+        </dt>
+        <dd class="col-sm-10">
+            @Model.EstudianteID
+        </dd>
+        <dt class="col-sm-2">
+            Materia ID
+        </dt>
+        <dd class="col-sm-10">
+            @Model.MateriaID
+        </dd>
+        <dt class="col-sm-2">
+            Puntuación
+        </dt>
+        <dd class="col-sm-10">
+            @Model.Puntuacion
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.ID" class="btn btn-warning">Editar</a> |
+    <a asp-action="Index" class="btn btn-secondary">Volver a la lista</a>
+</div>
