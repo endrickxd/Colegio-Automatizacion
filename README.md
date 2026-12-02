@@ -4,9 +4,27 @@ Aplicación web desarrollada bajo el patrón **MVC** para administrar la operación
 
 ## Tecnologías utilizadas
 
+<p align="left">
+  <img src="https://skillicons.dev/icons?i=cs,dotnet,mysql,bootstrap" alt="C#, .NET, SQL y Bootstrap" />
+</p>
+
+[![C#](https://img.shields.io/badge/C%23-.NET%20MVC-512BD4?style=for-the-badge&logo=csharp&logoColor=white)](#)
+[![SQL Server](https://img.shields.io/badge/SQL-Database-CC2927?style=for-the-badge&logo=microsoftsqlserver&logoColor=white)](#)
+[![Bootstrap](https://img.shields.io/badge/Bootstrap-UI-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)](#)
+
+
+## Tecnologías utilizadas
+
 - **Backend:** C# / .NET (ASP.NET Core MVC)
 - **Base de datos:** SQL Server (Entity Framework Core / migraciones y script SQL incluido)
 - **Frontend:** HTML5, CSS3, Bootstrap, Razor Views
+
+## Capturas de pantalla
+
+### Portal inicial (`Sistema Colegio`)
+![Portal inicial del Sistema Colegio](screenshots/SS1.png)
+### Lista y gestión de calificaciones
+![Lista de calificaciones del Sistema Colegio](screenshots/SS2.jpeg)
 
 ## Funcionalidades principales
 
